@@ -30,10 +30,6 @@
                     <div class="logo-icon">DP</div>
                     <span class="logo-text">PONGKOR & PARTNERS</span>
                 </a>
-                    <!-- Dark/Light Toggle -->
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
-                        <span class="toggle-icon">🌙</span>
-                    </button>
                 
                 <!-- Mobile Menu Toggle -->
                 <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="<?php _e('Toggle Menu', 'dpattorney'); ?>">

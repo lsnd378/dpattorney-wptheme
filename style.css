@@ -399,14 +399,19 @@ ul, ol {
 
 .btn-primary {
     background: var(--color-orange-500);
-    color: white;
-    border: 2px solid var(--color-orange-500);
+    color: #fff;
+    border: none;
+    border-radius: 2rem;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(251,146,60,0.18);
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
 .btn-primary:hover {
     background: var(--color-orange-600);
-    border-color: var(--color-orange-600);
-    box-shadow: 0 0 40px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.22);
 }
 
 .btn-outline {
@@ -670,17 +675,19 @@ ul, ol {
 
 .practice-card {
     position: relative;
-    background: var(--color-bg-card);
+    background: linear-gradient(120deg, var(--color-bg-card) 60%, rgba(251,146,60,0.04) 100%);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
     padding: 2rem;
-    transition: all 0.3s ease;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    transition: box-shadow 0.3s, border-color 0.3s, background 0.3s;
     overflow: hidden;
 }
 
 .practice-card:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(249, 115, 22, 0.3);
+    background: linear-gradient(120deg, var(--color-bg-card) 40%, rgba(251,146,60,0.12) 100%);
+    border-color: var(--color-orange-500);
+    box-shadow: 0 4px 32px rgba(251,146,60,0.18);
     transform: translateY(-4px);
 }
 
@@ -840,15 +847,18 @@ ul, ol {
 
 .team-card {
     position: relative;
-    background: var(--color-bg-card);
+    background: linear-gradient(120deg, var(--color-bg-card) 60%, rgba(251,146,60,0.04) 100%);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
     overflow: hidden;
-    transition: all 0.3s ease;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    transition: box-shadow 0.3s, border-color 0.3s, background 0.3s;
 }
 
 .team-card:hover {
-    border-color: rgba(249, 115, 22, 0.3);
+    border-color: var(--color-orange-500);
+    box-shadow: 0 4px 32px rgba(251,146,60,0.18);
+    background: linear-gradient(120deg, var(--color-bg-card) 40%, rgba(251,146,60,0.12) 100%);
     transform: translateY(-4px);
 }
 
