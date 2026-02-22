@@ -223,37 +223,12 @@ $insights = dpattorney_get_insights(3);
                     <?php _e('Tim profesional hukum kami yang berpengalaman siap membantu Anda menavigasi kompleksitas hukum di Asia.', 'dpattorney'); ?>
                 </p>
             </div>
-            
             <?php if ($partners->have_posts()) : ?>
                 <div class="team-grid">
-                    <?php while ($partners->have_posts()) : $partners->the_post(); 
-                        $role = get_post_meta(get_the_ID(), '_team_role', true);
-                        $expertise = dpattorney_parse_comma_array(get_post_meta(get_the_ID(), '_team_expertise', true));
-                    ?>
-                        <a href="<?php the_permalink(); ?>" class="team-card">
-                            <div class="team-card-image">
-                                <?php if (has_post_thumbnail()) : ?>
-                                    <?php the_post_thumbnail('team-thumbnail', array('alt' => get_the_title())); ?>
-                                <?php else : ?>
-                                    <img src="<?php echo esc_url(DPATTORNEY_URI . '/assets/images/placeholder-person.jpg'); ?>" alt="<?php the_title_attribute(); ?>">
-                                <?php endif; ?>
-                                <div class="team-card-overlay"></div>
-                            </div>
-                            <div class="team-card-info">
-                                <h3 class="team-card-name"><?php the_title(); ?></h3>
-                                <p class="team-card-role"><?php echo esc_html($role); ?></p>
-                                <?php if (!empty($expertise)) : ?>
-                                    <div class="team-card-expertise">
-                                        <?php foreach (array_slice($expertise, 0, 3) as $exp) : ?>
-                                            <span class="team-card-tag"><?php echo esc_html($exp); ?></span>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                        </a>
-                    <?php endwhile; wp_reset_postdata(); ?>
+                    <?php while ($partners->have_posts()) : $partners->the_post();
+                        echo dpattorney_get_team_card(get_the_ID());
+                    endwhile; wp_reset_postdata(); ?>
                 </div>
-                
                 <div style="text-align: center; margin-top: 3rem;">
                     <a href="<?php echo esc_url(get_post_type_archive_link('team_member')); ?>" class="btn btn-outline-orange btn-lg">
                         <?php _e('Lihat Semua Tim', 'dpattorney'); ?>

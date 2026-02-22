@@ -159,24 +159,25 @@ if (!function_exists('dpattorney_get_team_card')) :
         if (!$post_id) {
             $post_id = get_the_ID();
         }
-        
         $role = get_post_meta($post_id, '_team_role', true);
+        $desc = get_post_meta($post_id, '_team_short_desc', true);
         $expertise = dpattorney_parse_comma_array(get_post_meta($post_id, '_team_expertise', true));
-        
+        $img_alt = get_the_title($post_id);
         ob_start();
         ?>
-        <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="team-card">
+        <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="team-card" aria-label="<?php echo esc_attr(get_the_title($post_id)); ?>">
             <div class="team-card-image">
                 <?php if (has_post_thumbnail($post_id)) : ?>
-                    <?php echo get_the_post_thumbnail($post_id, 'team-thumbnail', array('alt' => get_the_title($post_id))); ?>
+                    <?php echo get_the_post_thumbnail($post_id, 'team-thumbnail', array('alt' => $img_alt, 'class' => 'team-card-img')); ?>
                 <?php else : ?>
-                    <img src="<?php echo esc_url(DPATTORNEY_URI . '/assets/images/placeholder-person.jpg'); ?>" alt="<?php echo esc_attr(get_the_title($post_id)); ?>">
+                    <img src="<?php echo esc_url(DPATTORNEY_URI . '/assets/images/placeholder-person.jpg'); ?>" alt="<?php echo esc_attr($img_alt); ?>" class="team-card-img" />
                 <?php endif; ?>
                 <div class="team-card-overlay"></div>
             </div>
             <div class="team-card-info">
                 <h3 class="team-card-name"><?php echo esc_html(get_the_title($post_id)); ?></h3>
-                <p class="team-card-role"><?php echo esc_html($role); ?></p>
+                <?php if ($role) : ?><p class="team-card-role"><?php echo esc_html($role); ?></p><?php endif; ?>
+                <?php if ($desc) : ?><p class="team-card-desc"><?php echo esc_html($desc); ?></p><?php endif; ?>
                 <?php if (!empty($expertise)) : ?>
                     <div class="team-card-expertise">
                         <?php foreach (array_slice($expertise, 0, 3) as $exp) : ?>

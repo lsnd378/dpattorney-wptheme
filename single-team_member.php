@@ -211,25 +211,10 @@ $related_members = new WP_Query(array(
                     ); 
                     ?>
                 </h3>
-                
                 <div class="related-members-grid reveal-children">
-                    <?php while ($related_members->have_posts()) : $related_members->the_post(); 
-                        $related_role = get_post_meta(get_the_ID(), '_team_role', true);
-                    ?>
-                        <a href="<?php the_permalink(); ?>" class="related-member-card">
-                            <div class="related-member-image">
-                                <?php if (has_post_thumbnail()) : ?>
-                                    <?php the_post_thumbnail(array(128, 128), array('alt' => get_the_title())); ?>
-                                <?php else : ?>
-                                    <img src="<?php echo esc_url(DPATTORNEY_URI . '/assets/images/placeholder-person.jpg'); ?>" alt="<?php the_title_attribute(); ?>">
-                                <?php endif; ?>
-                            </div>
-                            <div class="related-member-info">
-                                <h4><?php the_title(); ?></h4>
-                                <p><?php echo esc_html($related_role); ?></p>
-                            </div>
-                        </a>
-                    <?php endwhile; wp_reset_postdata(); ?>
+                    <?php while ($related_members->have_posts()) : $related_members->the_post();
+                        echo dpattorney_get_team_card(get_the_ID());
+                    endwhile; wp_reset_postdata(); ?>
                 </div>
             </div>
         </section>

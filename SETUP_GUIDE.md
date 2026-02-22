@@ -1,3 +1,60 @@
+# dpattorney Theme Setup & Demo Content Guide
+
+## 1. Theme Installation
+1. Upload the `dpattorney` theme folder to your `/wp-content/themes/` directory.
+2. Activate the theme via Appearance > Themes in the WordPress admin.
+
+## 2. Required Plugins
+- SiteOrigin Page Builder
+- Contact Form 7 or WPForms
+- Yoast SEO or Rank Math
+- (Optional) Advanced Custom Fields (ACF)
+- (Optional) Classic Editor
+- (Optional) Polylang or WPML for multilingual support
+
+## 3. Customizer & Theme Options
+- Go to Appearance > Customize to set:
+   - Colors, typography, and layout
+   - Header/footer content and social links
+   - Homepage hero section and highlights
+   - Contact info and address
+
+## 4. Homepage & Page Editing
+- Use SiteOrigin Page Builder to edit homepage and other pages.
+- All homepage sections and widgets are editable via the builder or Customizer.
+
+## 5. Team Members & Partner Cards
+- Add team members via the Team Members custom post type.
+- Fill in name, title, bio, contact info, specialties, and short description.
+- Partner cards will display automatically on the homepage and lawyer detail pages.
+
+## 6. Demo Content Import
+1. Go to Tools > Import in the WordPress admin.
+2. Choose "WordPress" and install the importer if prompted.
+3. Upload the provided `demo-content.xml` file (see theme folder or request from developer).
+4. Assign authors and import attachments as needed.
+
+## 7. SEO & Performance
+- Use Yoast SEO or Rank Math for meta tags and schema.
+- Theme includes schema markup for LocalBusiness and Person.
+- Images use native lazy loading.
+- Compatible with caching plugins (W3 Total Cache, WP Super Minify, etc.).
+
+## 8. Accessibility & Best Practices
+- Theme meets WCAG 2.1 AA basics: color contrast, keyboard navigation, ARIA labels.
+- All images have alt text; navigation is screen reader friendly.
+
+## 9. Support & Customization
+- Inline code comments explain key theme elements.
+- For advanced changes, see `/inc/` for template functions and tags.
+- For design tweaks, edit `/assets/css/` files.
+
+## 10. Troubleshooting
+- Enable WP_DEBUG in `wp-config.php` for error details.
+- For plugin or compatibility issues, update all plugins and WordPress core.
+
+---
+For further help, contact the theme developer or refer to the README.md for more details.
 # D Pongkor & Partners - WordPress Theme Documentation
 
 **Version:** 2.0.0  
