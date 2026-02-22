@@ -26,66 +26,66 @@
     function initHeaderScroll() {
         var header = document.getElementById('site-header');
         
-        if (!header) return;
-        
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        }, { passive: true });
-    }
+        /**
+         * D Pongkor & Partners - Main JavaScript
+         *
+         * @package D_Pongkor_Partners
+         * @since 1.0.0
+         */
 
-    /**
-     * Mobile Menu Toggle
-     */
-    function initMobileMenu() {
-        var toggle = document.getElementById('mobile-menu-toggle');
-        var nav = document.getElementById('main-nav');
-        var overlay = document.getElementById('mobile-menu-overlay');
+        (function($) {
+            'use strict';
+
+            // DOM Ready
+            $(document).ready(function() {
+                initHeaderScroll();
+                initMobileMenu();
+                initSmoothScroll();
+                initScrollAnimations();
+                initCounterAnimation();
+            });
+
+            /**
+             * Header Scroll Effect
+             */
+            function initHeaderScroll() {
+                var header = document.getElementById('site-header');
         
-        if (!toggle || !nav) return;
+                if (!header) return;
         
-        toggle.addEventListener('click', function() {
-            this.classList.toggle('active');
-            nav.classList.toggle('active');
-            document.body.classList.toggle('menu-open');
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 50) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                }, { passive: true });
+            }
+
+            /**
+             * Mobile Menu Toggle
+             */
+            function initMobileMenu() {
+                var toggle = document.getElementById('mobile-menu-toggle');
+                var nav = document.getElementById('main-nav');
+                var overlay = document.getElementById('mobile-menu-overlay');
+        
+                if (!toggle || !nav) return;
+        
+                toggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    nav.classList.toggle('active');
+                    document.body.classList.toggle('menu-open');
             
-            if (overlay) {
-                overlay.classList.toggle('active');
-            }
-        });
+                    if (overlay) {
+                        overlay.classList.toggle('active');
+                    }
+                });
         
-        if (overlay) {
-            overlay.addEventListener('click', function() {
-                toggle.classList.remove('active');
-                nav.classList.remove('active');
-                document.body.classList.remove('menu-open');
-                overlay.classList.remove('active');
-            });
-        }
-        
-        var navLinks = nav.querySelectorAll('a');
-        navLinks.forEach(function(link) {
-            link.addEventListener('click', function() {
-                toggle.classList.remove('active');
-                nav.classList.remove('active');
-                document.body.classList.remove('menu-open');
                 if (overlay) {
-                    overlay.classList.remove('active');
-                }
-            });
-        });
-    }
-
-    /**
-     * Smooth Scroll for Anchor Links
-     */
-    function initSmoothScroll() {
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-            anchor.addEventListener('click', function(e) {
-                var targetId = this.getAttribute('href');
+                    overlay.addEventListener('click', function() {
+                        toggle.classList.remove('active');
+                        nav.classList.remove('active');
                 
                 if (targetId === '#') return;
                 

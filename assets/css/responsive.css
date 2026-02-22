@@ -10,12 +10,12 @@
    RESPONSIVE VIEWPORT BREAKPOINTS
    ============================================ */
 /*
-   xs: 320px  - Extra small devices (phones)
-   sm: 480px  - Small devices (landscape phones)
-   md: 768px  - Medium devices (tablets)
-   lg: 1024px - Large devices (desktops)
-   xl: 1280px - Extra large devices (wide screens)
-   2xl: 1536px - 2X extra large devices
+    xs: 320px  - Extra small devices (phones)
+    sm: 640px  - Small devices (landscape phones)
+    md: 768px  - Medium devices (tablets)
+    lg: 1024px - Large devices (desktops)
+    xl: 1280px - Extra large devices (wide screens)
+    2xl: 1536px - 2X extra large devices
 */
 
 /* ============================================
@@ -40,24 +40,23 @@ html {
 }
 
 /* Responsive heading sizes */
+/* Responsive heading sizes */
 h1, .hero-title, .team-title, .page-title {
     font-size: 1.875rem; /* 30px on mobile */
     line-height: 1.2;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 640px) {
     h1, .hero-title, .team-title, .page-title {
         font-size: 2.25rem; /* 36px */
     }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
     h1, .hero-title, .team-title, .page-title {
         font-size: 2.75rem; /* 44px */
     }
 }
-
-@media (min-width: 768px) {
     h1, .hero-title, .team-title, .page-title {
         font-size: 3.5rem; /* 56px */
     }

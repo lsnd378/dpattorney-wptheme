@@ -25,66 +25,67 @@ $insights = dpattorney_get_insights(3);
 
 <main id="primary" class="main-content">
     
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-        <div class="hero-bg">
-            <div class="hero-orb hero-orb-1"></div>
-            <div class="hero-orb hero-orb-2"></div>
-            <div class="hero-grid"></div>
-        </div>
-        
-        <div class="hero-content">
-            <div class="hero-badge">
-                <?php echo esc_html($hero_badge); ?>
-            </div>
-            
-            <h1 class="hero-title">
-                <?php 
-                $title_parts = explode('.', $hero_title);
-                echo esc_html($title_parts[0]); 
-                if (count($title_parts) > 1) {
-                    echo '<br><span class="text-gradient">' . esc_html($title_parts[1]) . '.</span>';
-                }
-                ?>
-            </h1>
-            
-            <p class="hero-description">
-                <?php echo esc_html($hero_description); ?>
-            </p>
-            
-            <div class="hero-buttons">
-                <a href="<?php echo esc_url(get_post_type_archive_link('practice_area')); ?>" class="btn btn-primary btn-lg">
-                    <?php _e('Area Praktik Kami', 'dpattorney'); ?>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-                <a href="<?php echo esc_url(get_post_type_archive_link('team_member')); ?>" class="btn btn-outline btn-lg">
-                    <?php _e('Kenali Tim Kami', 'dpattorney'); ?>
-                </a>
-            </div>
-        </div>
-        
-        <div class="hero-scroll">
-            <span><?php _e('Gulir untuk menjelajah', 'dpattorney'); ?></span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-    </section>
+
+    <?php
+    /**
+     * Template Name: Home Page
+     *
+     * @package D_Pongkor_Partners
+     * @since 1.0.0
+     */
+
+    get_header();
+
+    // Get theme mods
+    $hero_badge = get_theme_mod('dpattorney_hero_badge', __('Firma Hukum Terkemuka di Asia', 'dpattorney'));
+    $hero_title = get_theme_mod('dpattorney_hero_title', __('Pengacara yang mengerti Asia.', 'dpattorney'));
+    $hero_description = get_theme_mod('dpattorney_hero_description', __('Menavigasi kompleksitas dengan presisi digital. Kami menggabungkan keahlian regional yang mendalam dengan pendekatan futuristik terhadap nasihat hukum.', 'dpattorney'));
+
+    // Get team members
+    $partners = dpattorney_get_team_members('partner', 4);
+    $practice_areas = dpattorney_get_practice_areas(6);
+    $insights = dpattorney_get_insights(3);
+    ?>
+
+    <main id="primary" class="main-content">
     
-    <!-- Stats Section -->
-    <?php if ($show_stats) : ?>
-    <section class="stats-section" id="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-value">
-                        <span class="counter" data-target="25" data-suffix="+">0</span>
-                    </div>
-                    <p class="stat-label"><?php _e('Tahun Keunggulan', 'dpattorney'); ?></p>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-bg">
+                <div class="hero-orb hero-orb-1"></div>
+                <div class="hero-orb hero-orb-2"></div>
+                <div class="hero-grid"></div>
+            </div>
+        
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <?php echo esc_html($hero_badge); ?>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-value">
-                        <span class="counter" data-target="150" data-suffix="+">0</span>
-                    </div>
-                    <p class="stat-label"><?php _e('Profesional Hukum', 'dpattorney'); ?></p>
+            
+                <h1 class="hero-title">
+                    <?php 
+                    $title_parts = explode('.', $hero_title);
+                    echo esc_html($title_parts[0]); 
+                    if (count($title_parts) > 1) {
+                        echo '<br><span class="text-gradient">' . esc_html($title_parts[1]) . '.</span>';
+                    }
+                    ?>
+                </h1>
+            
+                <p class="hero-description">
+                    <?php echo esc_html($hero_description); ?>
+                </p>
+            
+                <div class="hero-buttons">
+                    <a href="<?php echo esc_url(get_post_type_archive_link('practice_area')); ?>" class="btn btn-primary btn-lg">
+                        <?php _e('Area Praktik Kami', 'dpattorney'); ?>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="<?php echo esc_url(get_post_type_archive_link('team_member')); ?>" class="btn btn-outline btn-lg">
+                        <?php _e('Kenali Tim Kami', 'dpattorney'); ?>
+                    </a>
+                </div>
+            </div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value">
