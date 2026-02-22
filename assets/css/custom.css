@@ -19,6 +19,42 @@
 .mobile-menu-overlay.active {
     opacity: 1;
     visibility: visible;
+/* Theme Toggle Button */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-left: 1.5rem;
+    color: var(--header-text, #222);
+    transition: color 0.3s;
+}
+.theme-toggle .toggle-icon {
+    pointer-events: none;
+}
+
+body.dark-mode .theme-toggle {
+    color: #ffd700;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: #181a1b;
+    color: #f1f1f1;
+}
+body.dark-mode .site-header {
+    background: #23272a;
+    color: #f1f1f1;
+}
+body.dark-mode .site-logo .logo-text {
+    color: #ffd700;
+}
+body.dark-mode .nav-menu li a {
+    color: #f1f1f1;
+}
+body.dark-mode .nav-menu li a:hover {
+    color: #ffd700;
+}
 }
 
 body.menu-open {
@@ -231,6 +267,159 @@ body.menu-open {
         opacity: 1;
         transform: none;
     }
+}
+
+/* Enhanced Animations & Hover Effects */
+
+/* Hero Background Animation */
+.hero-bg::before,
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -1;
+}
+
+.hero-bg::before {
+    width: 600px;
+    height: 600px;
+    top: 10%;
+    left: 5%;
+    background: rgba(249, 115, 22, 0.1);
+    animation: float-slow 25s infinite ease-in-out;
+}
+
+.hero-bg::after {
+    width: 500px;
+    height: 500px;
+    bottom: 10%;
+    right: 5%;
+    background: rgba(249, 115, 22, 0.05);
+    animation: float-slow 30s infinite ease-in-out 2s;
+}
+
+@keyframes float-slow {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    33% {
+        transform: translateY(-30px) translateX(20px);
+    }
+    66% {
+        transform: translateY(20px) translateX(-20px);
+    }
+}
+
+/* Enhanced Card Hover Effects */
+.team-card {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(249, 115, 22, 0.15);
+}
+
+.team-card-image img {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.team-card:hover .team-card-image img {
+    transform: scale(1.05);
+}
+
+/* Practice Card Enhancements */
+.practice-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.practice-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(249, 115, 22, 0.3);
+    box-shadow: 0 20px 60px rgba(249, 115, 22, 0.1);
+    transform: translateY(-4px);
+}
+
+.practice-icon {
+    transition: all 0.3s ease;
+    background: rgba(249, 115, 22, 0.1);
+    border-radius: 0.75rem;
+}
+
+.practice-card:hover .practice-icon {
+    background: rgba(249, 115, 22, 0.2);
+}
+
+/* Article Card Improvements */
+.post-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.post-card:hover {
+    border-color: rgba(249, 115, 22, 0.2);
+}
+
+.post-thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.post-thumbnail img {
+    transition: transform 0.7s ease;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.post-card:hover .post-thumbnail img {
+    transform: scale(1.05);
+}
+
+/* Button Enhancements */
+.btn {
+    transition: all 0.3s ease;
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 60px rgba(249, 115, 22, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth Scroll Reveal Animation */
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-active {
+    animation: revealUp 0.6s ease-out forwards;
 }
 
 /* Footer Enhancements */

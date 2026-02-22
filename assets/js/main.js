@@ -15,11 +15,37 @@
         initSmoothScroll();
         initScrollAnimations();
         initCounterAnimation();
+        initThemeToggle();
     });
 
     /**
      * Header Scroll Effect
      */
+    
+    /**
+     * Theme Toggle (Dark/Light)
+     */
+    function initThemeToggle() {
+        var toggleBtn = document.getElementById('theme-toggle');
+        var iconSpan = toggleBtn ? toggleBtn.querySelector('.toggle-icon') : null;
+        var darkIcon = '🌙';
+        var lightIcon = '☀️';
+
+        // Load preference
+        var saved = localStorage.getItem('dp_theme');
+        if (saved === 'dark') {
+            document.body.classList.add('dark-mode');
+            if (iconSpan) iconSpan.textContent = lightIcon;
+        }
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function() {
+                var isDark = document.body.classList.toggle('dark-mode');
+                if (iconSpan) iconSpan.textContent = isDark ? lightIcon : darkIcon;
+                localStorage.setItem('dp_theme', isDark ? 'dark' : 'light');
+            });
+        }
+    }
     function initHeaderScroll() {
         var header = document.getElementById('site-header');
         
@@ -108,21 +134,47 @@
      * Scroll Animations (Intersection Observer)
      */
     function initScrollAnimations() {
-        var revealElements = document.querySelectorAll('.reveal, .reveal-children');
+        var revealElements = document.querySelectorAll('.reveal, .reveal-children > *, .reveal-children');
         
         if (!revealElements.length) return;
         
         var observerOptions = {
             root: null,
-            rootMargin: '0px',
+            rootMargin: '0px 0px -100px 0px',
             threshold: 0.1
         };
         
         var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
+            entries.forEach(function(entry, index) {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                    // Add staggered delay for grid children
+                    var delay = 0;
+                    if (entry.target.parentElement && entry.target.parentElement.classList.contains('reveal-children')) {
+                        // Calculate index within parent
+                        var siblings = Array.from(entry.target.parentElement.children);
+                        var elementIndex = siblings.indexOf(entry.target);
+                        delay = elementIndex * 100;
+                    }
+                    
+                    if (delay > 0) {
+                        setTimeout(function() {
+                            entry.target.classList.add('active');
+                            entry.target.classList.add('reveal-active');
+                        }, delay);
+                    } else {
+                        entry.target.classList.add('active');
+                        entry.target.classList.add('reveal-active');
+                    }
+                    
                     observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        revealElements.forEach(function(el) {
+            observer.observe(el);
+        });
+    }
                 }
             });
         }, observerOptions);
