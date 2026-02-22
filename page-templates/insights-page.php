@@ -10,13 +10,19 @@
 
 get_header();
 
-$insights = dpattorney_get_insights();
-$page = isset($_GET['paged']) ? intval($_GET['paged']) : 1;
+$paged = get_query_var('paged') ? get_query_var('paged') : 1;
 $per_page = 9;
-$total = count($insights);
-$total_pages = ceil($total / $per_page);
-$offset = ($page - 1) * $per_page;
-$insights_page = array_slice($insights, $offset, $per_page);
+
+$insights = new WP_Query(array(
+    'post_type' => 'insight',
+    'posts_per_page' => $per_page,
+    'paged' => $paged,
+    'orderby' => 'date',
+    'order' => 'DESC',
+));
+
+$total_pages = $insights->max_num_pages;
+$page = $paged;
 ?>
 
 <main id="primary" class="main-content">
@@ -42,35 +48,36 @@ $insights_page = array_slice($insights, $offset, $per_page);
     <!-- Insights Grid -->
     <section class="section">
         <div class="container">
-            <?php if (!empty($insights_page)) : ?>
+            <?php if ($insights->have_posts()) : ?>
                 <div class="insights-grid reveal-children">
                     <?php 
-                    foreach ($insights_page as $insight) {
-                        $insight_url = get_permalink($insight->ID);
-                        $insight_date = get_the_date('d F Y', $insight->ID);
-                        $insight_author = get_post_meta($insight->ID, '_dpattorney_author_name', true);
-                        $insight_excerpt = wp_trim_words($insight->post_excerpt ?: $insight->post_content, 20);
-                        $insight_image = get_post_meta($insight->ID, '_dpattorney_featured_image', true);
+                    while ($insights->have_posts()) {
+                        $insights->the_post();
+                        $insight_url = get_permalink();
+                        $insight_date = get_the_date('d F Y');
+                        $insight_author = get_post_meta(get_the_ID(), '_dpattorney_author_name', true);
+                        $insight_excerpt = wp_trim_words(get_the_excerpt() ?: get_the_content(), 20);
+                        $insight_image = get_the_post_thumbnail_url(get_the_ID(), 'article-thumbnail');
                         ?>
                         <article class="insight-card reveal" style="transition-delay: calc(var(--reveal-index) * 0.1s);">
                             <a href="<?php echo esc_url($insight_url); ?>" class="insight-card-link">
                                 <div class="insight-card-image">
                                     <?php if ($insight_image) : ?>
-                                        <img src="<?php echo esc_url($insight_image); ?>" alt="<?php echo esc_attr($insight->post_title); ?>" loading="lazy">
+                                        <img src="<?php echo esc_url($insight_image); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" loading="lazy">
                                     <?php else : ?>
                                         <div class="insight-card-placeholder"></div>
                                     <?php endif; ?>
                                 </div>
                                 <div class="insight-card-content">
                                     <div class="insight-card-meta">
-                                        <time datetime="<?php echo esc_attr(get_post_time('c', false, $insight->ID)); ?>" class="insight-card-date">
+                                        <time datetime="<?php echo esc_attr(get_post_time('c')); ?>" class="insight-card-date">
                                             <?php echo esc_html($insight_date); ?>
                                         </time>
                                         <?php if ($insight_author) : ?>
                                             <span class="insight-card-author"><?php echo esc_html($insight_author); ?></span>
                                         <?php endif; ?>
                                     </div>
-                                    <h3 class="insight-card-title"><?php echo esc_html($insight->post_title); ?></h3>
+                                    <h3 class="insight-card-title"><?php echo esc_html(get_the_title()); ?></h3>
                                     <p class="insight-card-excerpt"><?php echo esc_html($insight_excerpt); ?></p>
                                     <div class="insight-card-footer">
                                         <span class="insight-read-more">
@@ -83,23 +90,20 @@ $insights_page = array_slice($insights, $offset, $per_page);
                         </article>
                         <?php
                     }
+                    wp_reset_postdata();
                     ?>
                 </div>
                 
                 <!-- Pagination -->
                 <?php if ($total_pages > 1) : ?>
                     <nav class="pagination-nav" style="margin-top: 4rem; text-align: center;">
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
-                            <?php 
-                            for ($i = 1; $i <= $total_pages; $i++) {
-                                if ($i === $page) {
-                                    echo '<span class="pagination-current" style="padding: 0.5rem 0.75rem; border-radius: 0.375rem; background: rgba(249, 115, 22, 0.1); border: 1px solid rgba(249, 115, 22, 0.3); color: #f97316; font-weight: 600;">' . $i . '</span>';
-                                } else {
-                                    echo '<a href="' . esc_url(add_query_arg('paged', $i)) . '" class="pagination-link" style="padding: 0.5rem 0.75rem; border-radius: 0.375rem; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); transition: all 0.3s ease;">' . $i . '</a>';
-                                }
-                            }
-                            ?>
-                        </div>
+                        <?php echo paginate_links(array(
+                            'total' => $total_pages,
+                            'current' => $page,
+                            'type' => 'array',
+                            'prev_text' => '&laquo; ' . __('Sebelumnya', 'dpattorney'),
+                            'next_text' => __('Berikutnya', 'dpattorney') . ' &raquo;',
+                        )); ?>
                     </nav>
                 <?php endif; ?>
             <?php else : ?>
