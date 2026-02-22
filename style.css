@@ -324,9 +324,10 @@ ul, ol {
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 8vw, 6rem);
-    font-weight: 700;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
     line-height: 1.1;
+    letter-spacing: -1px;
     margin-bottom: 2rem;
     color: var(--color-text-primary);
 }
@@ -772,11 +773,13 @@ ul, ol {
     display: block;
 }
 
-.team-title {
+.team-title, .page-title, .section-title {
     font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    color: var(--color-text-primary);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.75px;
     margin-bottom: 1.5rem;
+    color: var(--color-text-primary);
 }
 
 .team-description {

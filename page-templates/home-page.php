@@ -13,6 +13,10 @@ $hero_badge = get_theme_mod('dpattorney_hero_badge', __('Firma Hukum Terkemuka d
 $hero_title = get_theme_mod('dpattorney_hero_title', __('Pengacara yang mengerti Asia.', 'dpattorney'));
 $hero_description = get_theme_mod('dpattorney_hero_description', __('Menavigasi kompleksitas dengan presisi digital. Kami menggabungkan keahlian regional yang mendalam dengan pendekatan futuristik terhadap nasihat hukum.', 'dpattorney'));
 
+// Section visibility
+$show_stats = get_theme_mod('dpattorney_show_stats', 1);
+$show_testimonials = get_theme_mod('dpattorney_show_testimonials', 1);
+
 // Get team members
 $partners = dpattorney_get_team_members('partner', 4);
 $practice_areas = dpattorney_get_practice_areas(6);
@@ -66,6 +70,7 @@ $insights = dpattorney_get_insights(3);
     </section>
     
     <!-- Stats Section -->
+    <?php if ($show_stats) : ?>
     <section class="stats-section" id="stats">
         <div class="container">
             <div class="stats-grid">
@@ -96,6 +101,7 @@ $insights = dpattorney_get_insights(3);
             </div>
         </div>
     </section>
+    <?php endif; ?>
     
     <!-- About Section -->
     <section class="about-section" id="about">
@@ -240,6 +246,7 @@ $insights = dpattorney_get_insights(3);
     </section>
     
     <!-- Testimonials Section -->
+    <?php if ($show_testimonials) : ?>
     <section class="testimonial-section" id="testimonials">
         <div class="testimonial-bg">
             <div class="testimonial-bg-glow"></div>
@@ -302,6 +309,7 @@ $insights = dpattorney_get_insights(3);
             </div>
         </div>
     </section>
+    <?php endif; ?>
     
     <!-- Insights Section -->
     <section class="section" style="background: #050505;">

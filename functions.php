@@ -802,6 +802,94 @@ function dpattorney_customize_register($wp_customize) {
         'section' => 'dpattorney_organization',
         'settings' => 'dpattorney_org_logo',
     )));
+
+    // Color Customization Section
+    $wp_customize->add_section('dpattorney_colors', array(
+        'title' => __('Colors', 'dpattorney'),
+        'priority' => 32,
+    ));
+
+    // Primary Accent Color
+    $wp_customize->add_setting('dpattorney_accent_color', array(
+        'default' => '#f97316',
+        'sanitize_callback' => 'sanitize_hex_color',
+    ));
+
+    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'dpattorney_accent_color', array(
+        'label' => __('Accent Color (Buttons, Hover States)', 'dpattorney'),
+        'section' => 'dpattorney_colors',
+        'settings' => 'dpattorney_accent_color',
+    )));
+
+    // Typography Section
+    $wp_customize->add_section('dpattorney_typography', array(
+        'title' => __('Typography', 'dpattorney'),
+        'priority' => 33,
+    ));
+
+    // Heading Font Size
+    $wp_customize->add_setting('dpattorney_heading_scale', array(
+        'default' => '100',
+        'sanitize_callback' => 'absint',
+    ));
+
+    $wp_customize->add_control('dpattorney_heading_scale', array(
+        'label' => __('Heading Size Scale (%)', 'dpattorney'),
+        'section' => 'dpattorney_typography',
+        'type' => 'range',
+        'input_attrs' => array(
+            'min' => 80,
+            'max' => 120,
+            'step' => 5,
+        ),
+    ));
+
+    // Body Font Size
+    $wp_customize->add_setting('dpattorney_body_scale', array(
+        'default' => '100',
+        'sanitize_callback' => 'absint',
+    ));
+
+    $wp_customize->add_control('dpattorney_body_scale', array(
+        'label' => __('Body Text Size Scale (%)', 'dpattorney'),
+        'section' => 'dpattorney_typography',
+        'type' => 'range',
+        'input_attrs' => array(
+            'min' => 80,
+            'max' => 120,
+            'step' => 5,
+        ),
+    ));
+
+    // Homepage Sections Section
+    $wp_customize->add_section('dpattorney_homepage', array(
+        'title' => __('Homepage Sections', 'dpattorney'),
+        'priority' => 34,
+    ));
+
+    // Show Stats Section
+    $wp_customize->add_setting('dpattorney_show_stats', array(
+        'default' => 1,
+        'sanitize_callback' => 'absint',
+    ));
+
+    $wp_customize->add_control('dpattorney_show_stats', array(
+        'label' => __('Show Statistics Section', 'dpattorney'),
+        'section' => 'dpattorney_homepage',
+        'type' => 'checkbox',
+    ));
+
+    // Show Testimonials Section
+    $wp_customize->add_setting('dpattorney_show_testimonials', array(
+        'default' => 1,
+        'sanitize_callback' => 'absint',
+    ));
+
+    $wp_customize->add_control('dpattorney_show_testimonials', array(
+        'label' => __('Show Testimonials Section', 'dpattorney'),
+        'section' => 'dpattorney_homepage',
+        'type' => 'checkbox',
+    ));
 }
 add_action('customize_register', 'dpattorney_customize_register');
 

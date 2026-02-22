@@ -76,13 +76,13 @@ $related_members = new WP_Query(array(
                 
                 <!-- Info -->
                 <div class="reveal-right">
-                    <div style="margin-bottom: 2rem;">
+                    <div style="margin-bottom: 2.5rem;">
                         <h1 class="team-detail-name"><?php the_title(); ?></h1>
                         <p class="team-detail-role"><?php echo esc_html($role); ?></p>
                         
                         <?php if (!empty($expertise)) : ?>
-                            <div class="team-detail-expertise">
-                                <?php foreach ($expertise as $exp) : ?>
+                            <div class="team-detail-expertise" style="margin-top: 1rem;">
+                                <?php foreach (array_slice($expertise, 0, 5) as $exp) : ?>
                                     <span class="team-detail-tag"><?php echo esc_html($exp); ?></span>
                                 <?php endforeach; ?>
                             </div>

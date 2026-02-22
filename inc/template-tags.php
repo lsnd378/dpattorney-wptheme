@@ -161,7 +161,6 @@ if (!function_exists('dpattorney_get_team_card')) :
         }
         $role = get_post_meta($post_id, '_team_role', true);
         $desc = get_post_meta($post_id, '_team_short_desc', true);
-        $expertise = dpattorney_parse_comma_array(get_post_meta($post_id, '_team_expertise', true));
         $img_alt = get_the_title($post_id);
         ob_start();
         ?>
@@ -174,17 +173,12 @@ if (!function_exists('dpattorney_get_team_card')) :
                 <?php endif; ?>
                 <div class="team-card-overlay"></div>
             </div>
-            <div class="team-card-info">
-                <h3 class="team-card-name"><?php echo esc_html(get_the_title($post_id)); ?></h3>
-                <?php if ($role) : ?><p class="team-card-role"><?php echo esc_html($role); ?></p><?php endif; ?>
-                <?php if ($desc) : ?><p class="team-card-desc"><?php echo esc_html($desc); ?></p><?php endif; ?>
-                <?php if (!empty($expertise)) : ?>
-                    <div class="team-card-expertise">
-                        <?php foreach (array_slice($expertise, 0, 3) as $exp) : ?>
-                            <span class="team-card-tag"><?php echo esc_html($exp); ?></span>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
+            <div class="team-card-content">
+                <div class="team-card-info">
+                    <h3 class="team-card-name"><?php echo esc_html(get_the_title($post_id)); ?></h3>
+                    <?php if ($role) : ?><p class="team-card-role"><?php echo esc_html($role); ?></p><?php endif; ?>
+                    <?php if ($desc) : ?><p class="team-card-desc"><?php echo esc_html($desc); ?></p><?php endif; ?>
+                </div>
             </div>
         </a>
         <?php

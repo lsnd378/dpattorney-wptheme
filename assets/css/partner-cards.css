@@ -63,21 +63,28 @@
     opacity: 1;
 }
 
-.team-card-info {
-    padding: 2rem 1.5rem;
+.team-card-content {
+    padding: 1.5rem;
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    justify-content: flex-start;
+}
+
+.team-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .team-card-name {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--color-text-primary);
-    letter-spacing: -0.5px;
+    letter-spacing: -0.3px;
     transition: color 0.3s ease;
+    margin: 0;
 }
 
 .team-card:hover .team-card-name {
@@ -85,52 +92,51 @@
 }
 
 .team-card-role {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-orange-500);
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.team-card-expertise {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: auto;
-}
-
-.team-card-tag {
-    display: inline-block;
     font-size: 0.75rem;
-    padding: 0.4rem 0.8rem;
-    background: rgba(249, 115, 22, 0.1);
-    border: 1px solid rgba(249, 115, 22, 0.3);
-    border-radius: 0.375rem;
-    color: var(--color-orange-400);
-    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--color-orange-500);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin: 0;
 }
 
-.team-card:hover .team-card-tag {
-    background: rgba(249, 115, 22, 0.2);
-    border-color: rgba(249, 115, 22, 0.6);
+.team-card-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin: 0.5rem 0 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* Responsive Grid */
 @media (min-width: 640px) {
     .team-grid {
         grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2rem !important;
     }
 }
 
 @media (min-width: 1024px) {
     .team-grid {
         grid-template-columns: repeat(3, 1fr) !important;
+        gap: 2.5rem !important;
     }
 }
 
 @media (min-width: 1280px) {
     .team-grid {
         grid-template-columns: repeat(4, 1fr) !important;
+        gap: 3rem !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 }
 
@@ -469,8 +475,8 @@
 }
 
 .btn-lg {
-    padding: 1rem 2.5rem;
-    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
 }
 
 /* ============================================
